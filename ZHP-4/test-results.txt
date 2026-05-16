@@ -1,0 +1,37 @@
+
+> test
+> vitest run --reporter=verbose
+
+
+ RUN  v1.6.1 /home/clustox/Documents/zero-human-pipeline/output/ZHP-4
+
+ ✓ app.test.js > createTodo > creates a todo with trimmed text and completed=false
+ ✓ app.test.js > createTodo > assigns unique ids to successive todos
+ ✓ app.test.js > addTodo > appends a new todo to the list
+ ✓ app.test.js > addTodo > returns the original array unchanged for blank input
+ ✓ app.test.js > addTodo > does not mutate the original array
+ ✓ app.test.js > toggleTodo > marks an incomplete todo as complete
+ ✓ app.test.js > toggleTodo > marks a complete todo back to incomplete
+ ✓ app.test.js > toggleTodo > only toggles the targeted todo
+ ✓ app.test.js > toggleTodo > returns list unchanged when id is not found
+ ✓ app.test.js > deleteTodo > removes the todo with the given id
+ ✓ app.test.js > deleteTodo > returns the full list when id is not found
+ ✓ app.test.js > deleteTodo > returns empty array when the only todo is deleted
+ ✓ app.test.js > getRemainingCount > counts only incomplete todos
+ ✓ app.test.js > getRemainingCount > returns 0 for an empty list
+ ✓ app.test.js > getRemainingCount > returns 0 when all todos are complete
+ ✓ app.test.js > saveTodos / loadTodos > round-trips todos through localStorage
+ ✓ app.test.js > saveTodos / loadTodos > loadTodos returns [] when storage is empty
+ ✓ app.test.js > saveTodos / loadTodos > loadTodos returns [] when storage contains invalid JSON
+ ✓ app.test.js > saveTodos / loadTodos > overwrites previous data on successive saves
+ ✓ app.test.js > renderTodos > renders one list item per todo
+ ✓ app.test.js > renderTodos > adds "completed" class to completed todos
+ ✓ app.test.js > renderTodos > updates the count element with remaining items
+ ✓ app.test.js > renderTodos > uses plural "items" when count is not 1
+ ✓ app.test.js > renderTodos > clears previous render before re-rendering
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  16:55:28
+   Duration  1.37s (transform 68ms, setup 0ms, collect 52ms, tests 39ms, environment 579ms, prepare 162ms)
+

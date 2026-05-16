@@ -1,0 +1,13 @@
+{
+  "name": "app-tests",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --reporter=verbose"
+  },
+  "devDependencies": {
+    "vitest": "^1.0.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "jsdom": "^24.0.0",
+    "@vitest/browser": "^1.0.0"
+  }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Todos</h1>
+      <p>Stay on top of your tasks</p>
+    </header>
+
+    <form class="add-form" id="add-form">
+      <input
+        type="text"
+        id="todo-input"
+        class="add-input"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+        maxlength="200"
+      />
+      <button type="submit" class="add-btn">Add</button>
+    </form>
+
+    <div class="todo-card">
+      <ul class="todo-list" id="todo-list" aria-label="Todo items"></ul>
+      <footer class="card-footer">
+        <span class="count" id="count" aria-live="polite">0 items left</span>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      addTodo,
+      toggleTodo,
+      deleteTodo,
+      saveTodos,
+      loadTodos,
+      renderTodos,
+    } from './app.js';
+
+    let todos = loadTodos();
+
+    const listEl = document.getElementById('todo-list');
+    const countEl = document.getElementById('count');
+    const form = document.getElementById('add-form');
+    const input = document.getElementById('todo-input');
+
+    function refresh() {
+      if (todos.length === 0) {
+        listEl.innerHTML = `
+          <li class="empty-state">
+            <span class="empty-icon">&#10003;</span>
+            No todos yet — add one above!
+          </li>`;
+        countEl.textContent = '0 items left';
+      } else {
+        renderTodos(todos, listEl, countEl);
+      }
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const text = input.value;
+      if (!text.trim()) return;
+      todos = addTodo(todos, text);
+      saveTodos(todos);
+      input.value = '';
+      refresh();
+    });
+
+    listEl.addEventListener('change', e => {
+      if (!e.target.classList.contains('todo-checkbox')) return;
+      const id = e.target.closest('.todo-item').dataset.id;
+      todos = toggleTodo(todos, id);
+      saveTodos(todos);
+      refresh();
+    });
+
+    listEl.addEventListener('click', e => {
+      if (!e.target.classList.contains('delete-btn')) return;
+      const id = e.target.closest('.todo-item').dataset.id;
+      todos = deleteTodo(todos, id);
+      saveTodos(todos);
+      refresh();
+    });
+
+    refresh();
+  </script>
+</body>
+</html>
