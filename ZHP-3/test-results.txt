@@ -1,0 +1,38 @@
+
+> test
+> vitest run --reporter=verbose
+
+
+ RUN  v1.6.1 /home/clustox/Documents/zero-human-pipeline/output/ZHP-3
+
+ ✓ app.test.js > addTodo > appends a new todo with trimmed text and done:false
+ ✓ app.test.js > addTodo > trims leading and trailing whitespace
+ ✓ app.test.js > addTodo > returns the original array unchanged when text is empty
+ ✓ app.test.js > addTodo > returns the original array unchanged when text is whitespace-only
+ ✓ app.test.js > addTodo > does not mutate the original array
+ ✓ app.test.js > addTodo > assigns unique ids to successive todos
+ ✓ app.test.js > toggleTodo > marks an incomplete todo as done
+ ✓ app.test.js > toggleTodo > marks a completed todo as incomplete
+ ✓ app.test.js > toggleTodo > only toggles the targeted todo, leaving others unchanged
+ ✓ app.test.js > toggleTodo > returns all todos unchanged when id does not match
+ ✓ app.test.js > toggleTodo > does not mutate the original array
+ ✓ app.test.js > deleteTodo > removes the todo with the given id
+ ✓ app.test.js > deleteTodo > returns an empty array when deleting the only item
+ ✓ app.test.js > deleteTodo > returns the same-length array when id does not exist
+ ✓ app.test.js > deleteTodo > handles deletion from an empty array gracefully
+ ✓ app.test.js > deleteTodo > does not mutate the original array
+ ✓ app.test.js > getRemainingCount > returns 0 for an empty list
+ ✓ app.test.js > getRemainingCount > counts only incomplete todos
+ ✓ app.test.js > getRemainingCount > returns 0 when all todos are complete
+ ✓ app.test.js > getRemainingCount > returns the full count when no todos are complete
+ ✓ app.test.js > saveTodos / loadTodos > round-trips todos through localStorage
+ ✓ app.test.js > saveTodos / loadTodos > returns an empty array when localStorage has no entry
+ ✓ app.test.js > saveTodos / loadTodos > returns an empty array when localStorage contains invalid JSON
+ ✓ app.test.js > saveTodos / loadTodos > persists the done state correctly
+ ✓ app.test.js > saveTodos / loadTodos > overwrites previous data on subsequent saves
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  16:43:47
+   Duration  1.33s (transform 52ms, setup 0ms, collect 49ms, tests 9ms, environment 590ms, prepare 137ms)
+
