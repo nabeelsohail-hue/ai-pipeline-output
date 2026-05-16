@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <h1>Todo</h1>
+    <p id="remaining"></p>
+    <form id="add-form" autocomplete="off">
+      <input id="todo-input" type="text" placeholder="What needs to be done?" maxlength="200" />
+      <button id="add-btn" type="submit">Add</button>
+    </form>
+    <ul id="todo-list"></ul>
+    <p id="empty-state" hidden>No todos yet — add one above!</p>
+  </div>
+
+  <script type="module">
+    import { loadTodos, saveTodos, addTodo, toggleTodo, deleteTodo, getRemainingCount } from './app.js';
+
+    let todos = loadTodos();
+
+    function render() {
+      const list = document.getElementById('todo-list');
+      const empty = document.getElementById('empty-state');
+      const remaining = document.getElementById('remaining');
+
+      const count = getRemainingCount(todos);
+      remaining.textContent = count === 1 ? '1 item left' : `${count} items left`;
+
+      empty.hidden = todos.length > 0;
+
+      list.innerHTML = '';
+      todos.forEach(todo => {
+        const li = document.createElement('li');
+        li.className = 'todo-item' + (todo.done ? ' done' : '');
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'todo-check';
+        checkbox.checked = todo.done;
+        checkbox.setAttribute('aria-label', 'Mark complete');
+        checkbox.addEventListener('change', () => {
+          todos = toggleTodo(todos, todo.id);
+          saveTodos(todos);
+          render();
+        });
+
+        const span = document.createElement('span');
+        span.className = 'todo-text';
+        span.textContent = todo.text;
+
+        const del = document.createElement('button');
+        del.className = 'delete-btn';
+        del.textContent = '✕';
+        del.setAttribute('aria-label', 'Delete todo');
+        del.addEventListener('click', () => {
+          todos = deleteTodo(todos, todo.id);
+          saveTodos(todos);
+          render();
+        });
+
+        li.append(checkbox, span, del);
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById('add-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('todo-input');
+      todos = addTodo(todos, input.value);
+      saveTodos(todos);
+      input.value = '';
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
