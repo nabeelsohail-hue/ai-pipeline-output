@@ -1,0 +1,39 @@
+
+> test
+> vitest run --reporter=verbose
+
+
+ RUN  v1.6.1 /home/clustox/Documents/zero-human-pipeline/output/ZHP-1
+
+ ✓ app.test.js > createTodo > returns an object with the expected shape
+ ✓ app.test.js > createTodo > trims leading and trailing whitespace from text
+ ✓ app.test.js > createTodo > generates unique ids for separate calls
+ ✓ app.test.js > addTodo > appends a new todo to an empty list
+ ✓ app.test.js > addTodo > does not mutate the original array
+ ✓ app.test.js > addTodo > returns the same array reference when text is empty
+ ✓ app.test.js > addTodo > returns the same array reference when text is only whitespace
+ ✓ app.test.js > addTodo > trims whitespace before adding
+ ✓ app.test.js > toggleTodo > marks an incomplete todo as completed
+ ✓ app.test.js > toggleTodo > marks a completed todo as incomplete
+ ✓ app.test.js > toggleTodo > only toggles the matched todo, leaving others unchanged
+ ✓ app.test.js > toggleTodo > returns list unchanged when id does not exist
+ ✓ app.test.js > toggleTodo > does not mutate the original array
+ ✓ app.test.js > deleteTodo > removes the todo with the matching id
+ ✓ app.test.js > deleteTodo > returns an empty array when the only todo is deleted
+ ✓ app.test.js > deleteTodo > returns the same items when id does not match
+ ✓ app.test.js > deleteTodo > does not mutate the original array
+ ✓ app.test.js > countRemaining > returns 0 for an empty list
+ ✓ app.test.js > countRemaining > counts only incomplete todos
+ ✓ app.test.js > countRemaining > returns 0 when all todos are completed
+ ✓ app.test.js > countRemaining > returns full length when no todos are completed
+ ✓ app.test.js > saveTodos / loadTodos > round-trips todos through localStorage
+ ✓ app.test.js > saveTodos / loadTodos > loadTodos returns an empty array when nothing is stored
+ ✓ app.test.js > saveTodos / loadTodos > loadTodos returns an empty array for corrupted JSON
+ ✓ app.test.js > saveTodos / loadTodos > loadTodos returns an empty array when stored value is not an array
+ ✓ app.test.js > saveTodos / loadTodos > preserves completed state across save/load cycle
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  16:27:44
+   Duration  1.34s (transform 80ms, setup 0ms, collect 58ms, tests 12ms, environment 611ms, prepare 155ms)
+
