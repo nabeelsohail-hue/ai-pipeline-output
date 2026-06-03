@@ -1,0 +1,40 @@
+
+> test
+> vitest run --reporter=verbose
+
+
+ RUN  v1.6.1 /home/clustox/Documents/zero-human-pipeline/output/ZHP-2
+
+ ✓ app.test.js > createTodo > creates a todo with the given text trimmed
+ ✓ app.test.js > createTodo > sets completed to false by default
+ ✓ app.test.js > createTodo > generates a unique id for each todo
+ ✓ app.test.js > createTodo > records a numeric createdAt timestamp
+ ✓ app.test.js > addTodo > appends a new todo to the list
+ ✓ app.test.js > addTodo > does not mutate the original array
+ ✓ app.test.js > addTodo > returns the same array when text is empty
+ ✓ app.test.js > addTodo > returns the same array when text is whitespace only
+ ✓ app.test.js > addTodo > trims whitespace from the added todo text
+ ✓ app.test.js > toggleTodo > marks an incomplete todo as completed
+ ✓ app.test.js > toggleTodo > marks a completed todo as incomplete
+ ✓ app.test.js > toggleTodo > only toggles the targeted todo, leaving others unchanged
+ ✓ app.test.js > toggleTodo > returns a new array and does not mutate the original
+ ✓ app.test.js > toggleTodo > leaves the array unchanged when id does not exist
+ ✓ app.test.js > deleteTodo > removes the todo with the given id
+ ✓ app.test.js > deleteTodo > returns a new array and does not mutate the original
+ ✓ app.test.js > deleteTodo > returns the same-length array when id does not exist
+ ✓ app.test.js > deleteTodo > returns an empty array when the only todo is deleted
+ ✓ app.test.js > getRemainingCount > returns 0 for an empty list
+ ✓ app.test.js > getRemainingCount > counts only incomplete todos
+ ✓ app.test.js > getRemainingCount > returns 0 when all todos are completed
+ ✓ app.test.js > getRemainingCount > returns the full count when no todos are completed
+ ✓ app.test.js > saveTodos / loadTodos > persists todos and reloads them correctly
+ ✓ app.test.js > saveTodos / loadTodos > returns an empty array when localStorage is empty
+ ✓ app.test.js > saveTodos / loadTodos > returns an empty array when stored data is corrupt JSON
+ ✓ app.test.js > saveTodos / loadTodos > preserves the completed state through a save/load cycle
+ ✓ app.test.js > saveTodos / loadTodos > overwrites previously saved todos on subsequent saves
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  16:36:25
+   Duration  1.34s (transform 51ms, setup 0ms, collect 46ms, tests 12ms, environment 612ms, prepare 156ms)
+
